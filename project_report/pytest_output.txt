@@ -1,0 +1,63 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.4, pluggy-1.7.0 -- C:\Users\wyawar\anuj_proj\backend\.venv\Scripts\python.exe
+rootdir: C:\Users\wyawar\anuj_proj\backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 47 items
+
+tests/test_advanced.py::test_reviews_require_delivery_and_update_rating PASSED [  2%]
+tests/test_advanced.py::test_review_validation_and_sellers_cannot_review PASSED [  4%]
+tests/test_advanced.py::test_sort_by_rating PASSED                       [  6%]
+tests/test_advanced.py::test_wishlist PASSED                             [  8%]
+tests/test_advanced.py::test_address_book_defaults PASSED                [ 10%]
+tests/test_advanced.py::test_address_limit PASSED                        [ 12%]
+tests/test_advanced.py::test_coupon_checkout_and_refund PASSED           [ 14%]
+tests/test_advanced.py::test_coupon_rules PASSED                         [ 17%]
+tests/test_advanced.py::test_coupon_admin_validation PASSED              [ 19%]
+tests/test_advanced.py::test_flat_coupon_never_makes_order_free PASSED   [ 21%]
+tests/test_advanced.py::test_timeline_and_return_approval PASSED         [ 23%]
+tests/test_advanced.py::test_return_rejection_and_window PASSED          [ 25%]
+tests/test_advanced.py::test_cod_return_refunds_to_wallet_and_needs_seller_balance PASSED [ 27%]
+tests/test_advanced.py::test_returns_are_scoped_to_seller PASSED         [ 29%]
+tests/test_advanced.py::test_seller_analytics PASSED                     [ 31%]
+tests/test_auth.py::test_signup_login_and_role_check PASSED              [ 34%]
+tests/test_auth.py::test_seller_requires_store_name PASSED               [ 36%]
+tests/test_auth.py::test_role_protection PASSED                          [ 38%]
+tests/test_auth.py::test_profile_update_and_password_change PASSED       [ 40%]
+tests/test_payments_admin.py::test_card_checkout_does_not_touch_wallet PASSED [ 42%]
+tests/test_payments_admin.py::test_upi_and_netbanking_checkout PASSED    [ 44%]
+tests/test_payments_admin.py::test_declined_card_rolls_back PASSED       [ 46%]
+tests/test_payments_admin.py::test_invalid_payment_details_rejected PASSED [ 48%]
+tests/test_payments_admin.py::test_cod_flow PASSED                       [ 51%]
+tests/test_payments_admin.py::test_cod_cancel_and_limit PASSED           [ 53%]
+tests/test_payments_admin.py::test_card_refund_goes_to_card_not_wallet PASSED [ 55%]
+tests/test_payments_admin.py::test_topup_via_card_and_decline PASSED     [ 57%]
+tests/test_payments_admin.py::test_admin_signup_is_rejected PASSED       [ 59%]
+tests/test_payments_admin.py::test_admin_endpoints_require_admin PASSED  [ 61%]
+tests/test_payments_admin.py::test_admin_login_requires_admin_tab PASSED [ 63%]
+tests/test_payments_admin.py::test_admin_stats_and_lists PASSED          [ 65%]
+tests/test_payments_admin.py::test_admin_deactivates_seller PASSED       [ 68%]
+tests/test_payments_admin.py::test_admin_cannot_modify_admins PASSED     [ 70%]
+tests/test_payments_admin.py::test_admin_blocks_product PASSED           [ 72%]
+tests/test_payments_admin.py::test_admin_cancels_order_and_adjusts_wallet PASSED [ 74%]
+tests/test_payments_admin.py::test_admin_broadcast PASSED                [ 76%]
+tests/test_shop.py::test_product_listing_and_search PASSED               [ 78%]
+tests/test_shop.py::test_create_product_image_url_variants PASSED        [ 80%]
+tests/test_shop.py::test_checkout_reduces_stock_debits_wallet_and_notifies PASSED [ 82%]
+tests/test_shop.py::test_insufficient_balance_rolls_back PASSED          [ 85%]
+tests/test_shop.py::test_cancel_order_refunds_and_restores_stock PASSED  [ 87%]
+tests/test_shop.py::test_seller_fulfilment_flow PASSED                   [ 89%]
+tests/test_shop.py::test_seller_cancels_item_refunds_buyer PASSED        [ 91%]
+tests/test_shop.py::test_seller_cannot_edit_others_products PASSED       [ 93%]
+tests/test_shop.py::test_soft_delete_hides_product PASSED                [ 95%]
+tests/test_shop.py::test_image_upload_validation PASSED                  [ 97%]
+tests/test_shop.py::test_notifications_mark_read PASSED                  [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\wyawar\anuj_proj\backend\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 47 passed, 1 warning in 27.69s ========================
