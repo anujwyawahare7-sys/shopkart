@@ -12,6 +12,8 @@ RUN pip install -r requirements.txt
 
 COPY app ./app
 COPY start.sh .
+COPY ecommerce.db ./ecommerce.db
+COPY uploads ./uploads
 
 RUN sed -i 's/\r$//' start.sh && chmod +x start.sh \
     && useradd --create-home --uid 1000 appuser \
