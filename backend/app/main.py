@@ -51,6 +51,9 @@ app = FastAPI(
     redoc_url=None,
     openapi_url="/api/openapi.json",
 )
+@app.get("/")
+def root():
+    return {"status": "ShopKart API running"}   
 
 app.add_middleware(
     CORSMiddleware,
