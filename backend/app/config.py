@@ -45,11 +45,16 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _resolve_paths(self) -> "Settings":
-        if not self.database_url.startswith(_SQLITE_PREFIX):
-            raise ValueError("Only SQLite is supported: DATABASE_URL must start with 'sqlite:///'")
-        db_path = self.database_url[len(_SQLITE_PREFIX):]
-        if db_path and db_path != ":memory:" and not Path(db_path).is_absolute():
-            self.database_url = _SQLITE_PREFIX + (BACKEND_DIR / db_path).resolve().as_posix()
+        url = self.database_url
+        if url.startswith("postgres://"):
+            url = url.replace("postgres://", "postgresql+psycopg2://", 1)
+        elif url.startswith("postgresql://"):
+            url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
+        self.database_url = url
+        if url.startswith(_SQLITE_PREFIX):
+            db_path = url[len(_SQLITE_PREFIX):]
+            if db_path and db_path != ":memory:" and not Path(db_path).is_absolute():
+                self.database_url = _SQLITE_PREFIX + (BACKEND_DIR / db_path).resolve().as_posix()
         if not Path(self.upload_dir).is_absolute():
             self.upload_dir = str((BACKEND_DIR / self.upload_dir).resolve())
         return self
