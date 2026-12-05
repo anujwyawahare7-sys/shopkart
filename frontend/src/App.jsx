@@ -1,5 +1,6 @@
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
+import ChatWidget from './components/ChatWidget'
 import ProtectedRoute from './components/ProtectedRoute'
 import Home from './pages/Home'
 import ProductDetail from './pages/ProductDetail'
@@ -26,6 +27,7 @@ import AdminOrders from './pages/admin/AdminOrders'
 import AdminCoupons from './pages/admin/AdminCoupons'
 import { useAuth } from './context/AuthContext'
 import { postLoginPath } from './utils/format'
+import { openChat } from './utils/chat'
 
 function GuestOnly({ children }) {
   const { user } = useAuth()
@@ -35,6 +37,8 @@ function GuestOnly({ children }) {
 }
 
 export default function App() {
+  const { user } = useAuth()
+  const isCustomer = user?.role === 'customer'
   return (
     <>
       <Navbar />
@@ -84,10 +88,59 @@ export default function App() {
         </Routes>
       </main>
       <footer className="footer">
-        <div className="container">
+        <div className="container footer-grid">
+          <div className="footer-brand">
+            <Link to="/" className="brand">
+              <img src="/favicon.svg" alt="" width="28" height="28" />
+              <span className="brand-text">ShopKart</span>
+            </Link>
+            <p>Shop the best of India from trusted sellers – free delivery, easy 7-day returns and secure payments.</p>
+            {user?.role !== 'admin' && (
+              <button type="button" className="footer-chat" onClick={() => openChat()}>
+                <span aria-hidden="true">✦</span> Chat with Kira, our shopping assistant
+              </button>
+            )}
+          </div>
+          <nav className="footer-col" aria-label="Shop">
+            <h4>Shop</h4>
+            <Link to="/">All products</Link>
+            <Link to="/?category=Electronics">Electronics</Link>
+            <Link to="/?category=Fashion">Fashion</Link>
+            <Link to="/?category=Home+%26+Kitchen">Home &amp; Kitchen</Link>
+          </nav>
+          <nav className="footer-col" aria-label="Account">
+            <h4>Your account</h4>
+            {isCustomer ? (
+              <>
+                <Link to="/orders">Track orders</Link>
+                <Link to="/wishlist">Wishlist</Link>
+                <Link to="/wallet">Wallet</Link>
+              </>
+            ) : user ? (
+              <>
+                <Link to="/notifications">Notifications</Link>
+                <Link to="/settings">Settings</Link>
+              </>
+            ) : (
+              <>
+                <Link to="/login">Log in</Link>
+                <Link to="/signup">Create account</Link>
+                <Link to="/signup">Become a seller</Link>
+              </>
+            )}
+          </nav>
+          <div className="footer-col">
+            <h4>Why ShopKart</h4>
+            <span>Free delivery across India</span>
+            <span>UPI, cards, net banking &amp; COD</span>
+            <span>7-day easy returns</span>
+          </div>
+        </div>
+        <div className="container footer-bottom">
           © {new Date().getFullYear()} ShopKart · Prices in Indian Rupees (₹) · Demo payments only · <Link to="/admin/login">Admin</Link>
         </div>
       </footer>
+      <ChatWidget />
     </>
   )
 }

@@ -47,7 +47,7 @@ export default function Navbar() {
       <div className="container navbar-inner">
         <Link to={homePath(user?.role)} className="brand" onClick={close}>
           <img src="/favicon.svg" alt="" width="28" height="28" />
-          ShopKart{isSeller && <span className="brand-tag">Seller</span>}
+          <span className="brand-text">ShopKart</span>{isSeller && <span className="brand-tag">Seller</span>}
           {isAdmin && <span className="brand-tag admin">Admin</span>}
         </Link>
 

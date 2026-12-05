@@ -2,7 +2,7 @@ from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import model_validator
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEFAULT_SECRET = "dev-insecure-secret-change-me"
@@ -34,6 +34,12 @@ class Settings(BaseSettings):
     max_upload_size_mb: int = 5
 
     auth_rate_limit_per_minute: int = 20
+    chat_rate_limit_per_minute: int = 40
+
+    # Optional Google Gemini integration for the Kira assistant. Leave the key empty to run fully offline.
+    gemini_api_key: str = Field(default="", repr=False)
+    gemini_model: str = "gemini-2.5-flash"
+    gemini_timeout_seconds: float = 20.0
 
     @property
     def cors_origin_list(self) -> list[str]:

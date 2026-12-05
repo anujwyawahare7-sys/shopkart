@@ -19,6 +19,7 @@ from .routers import (
     admin,
     auth,
     cart,
+    chat,
     coupons,
     notifications,
     orders,
@@ -86,7 +87,7 @@ async def unhandled_exception_handler(_request: Request, exc: Exception) -> JSON
     return JSONResponse(status_code=500, content={"detail": "Internal server error"})
 
 
-for r in (auth, users, products, reviews, seller, cart, wishlist, addresses, coupons, orders, wallet, notifications, admin):
+for r in (auth, users, products, reviews, seller, cart, wishlist, addresses, coupons, orders, wallet, notifications, admin, chat):
     app.include_router(r.router, prefix="/api")
 
 

@@ -693,3 +693,43 @@ class Broadcast(BaseModel):
     audience: Literal["all", "customers", "sellers"] = "all"
     title: Annotated[str, Clean] = Field(min_length=3, max_length=150)
     message: Annotated[str, Clean] = Field(min_length=3, max_length=500)
+
+
+# ---------- Shopping assistant (chatbot) ----------
+
+
+class ChatTurn(BaseModel):
+    role: Literal["user", "bot"]
+    text: str = Field(max_length=2000)
+
+
+class ChatRequest(BaseModel):
+    message: Annotated[str, Clean] = Field(min_length=1, max_length=500)
+    # Recent conversation (oldest first) so the AI assistant can follow up on earlier messages.
+    history: list[ChatTurn] = Field(default_factory=list, max_length=10)
+
+
+class ChatAction(BaseModel):
+    label: str
+    # Always an in-app path (starts with "/"), never an external URL.
+    to: str
+
+
+class ChatOrder(BaseModel):
+    id: int
+    status: OrderStatus
+    payment_status: PaymentStatus
+    total_amount: Money
+    item_count: int
+    headline: str
+    latest_update: str | None
+    created_at: UTCDateTime
+
+
+class ChatResponse(BaseModel):
+    intent: str
+    reply: str
+    products: list[ProductOut] = []
+    orders: list[ChatOrder] = []
+    actions: list[ChatAction] = []
+    suggestions: list[str] = []

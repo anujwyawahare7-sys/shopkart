@@ -7,6 +7,7 @@ import RotatingWord, { prefersReducedMotion } from '../components/RotatingWord'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { useToast } from '../context/ToastContext'
+import { openChat } from '../utils/chat'
 
 const SORTS = [
   { value: 'newest', label: 'Newest first' },
@@ -33,6 +34,17 @@ const PARTICLES = Array.from({ length: 16 }, (_, i) => ({
   delay: `${-((i * 3) % 13)}s`,
   shape: ['dot', 'square', 'ring'][i % 3],
 }))
+const CATEGORY_ICONS = {
+  Electronics: '📱',
+  Fashion: '👗',
+  'Home & Kitchen': '🍳',
+  Books: '📚',
+  Beauty: '💄',
+  Sports: '🏏',
+  Toys: '🧸',
+  Grocery: '🛒',
+}
+const KIRA_PROMPTS = ['Phones under 20k', 'Gift ideas for kids', 'Best rated books']
 
 /** Animates a glowing dot along an arc from the clicked button into the navbar cart icon. */
 function flyToCart(fromEl) {
@@ -183,6 +195,18 @@ export default function Home() {
               Search
             </button>
           </form>
+          {user?.role !== 'admin' && (
+            <div className="hero-kira reveal" style={{ '--i': 8 }}>
+              <span className="hero-kira-label">
+                <span aria-hidden="true">✦</span> Ask Kira:
+              </span>
+              {KIRA_PROMPTS.map((prompt) => (
+                <button key={prompt} type="button" className="hero-kira-chip" onClick={() => openChat(prompt)}>
+                  {prompt}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -197,6 +221,29 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {categories.length > 0 && (
+        <nav className="category-tiles" aria-label="Shop by category">
+          {categories.map((c, i) => {
+            const active = filters.category === c
+            return (
+              <button
+                key={c}
+                type="button"
+                className={`category-tile${active ? ' active' : ''}`}
+                style={{ '--i': i }}
+                aria-pressed={active}
+                onClick={() => update({ category: active ? '' : c })}
+              >
+                <span className="category-icon" aria-hidden="true">
+                  {CATEGORY_ICONS[c] || '🛍️'}
+                </span>
+                <span className="category-name">{c}</span>
+              </button>
+            )
+          })}
+        </nav>
+      )}
 
       <div className="shop-layout">
         <aside className="card filters">

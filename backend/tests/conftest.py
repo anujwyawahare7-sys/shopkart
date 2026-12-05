@@ -6,6 +6,8 @@ _tmp = Path(tempfile.mkdtemp(prefix="shopkart-test-"))
 os.environ["DATABASE_URL"] = f"sqlite:///{(_tmp / 'test.db').as_posix()}"
 os.environ["UPLOAD_DIR"] = str(_tmp / "uploads")
 os.environ["AUTH_RATE_LIMIT_PER_MINUTE"] = "1000"
+os.environ["CHAT_RATE_LIMIT_PER_MINUTE"] = "1000"
+os.environ["GEMINI_API_KEY"] = ""  # never call the real AI service from tests
 os.environ["INITIAL_WALLET_BALANCE"] = "10000"
 
 import pytest  # noqa: E402

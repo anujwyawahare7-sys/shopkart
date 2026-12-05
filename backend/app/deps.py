@@ -13,6 +13,7 @@ from .models import User, UserRole
 from .security import decode_access_token
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/token")
+optional_oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/token", auto_error=False)
 
 DbSession = Annotated[Session, Depends(get_db)]
 
@@ -37,6 +38,14 @@ def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: DbSessio
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
+
+
+def get_optional_user(token: Annotated[str | None, Depends(optional_oauth2_scheme)], db: DbSession) -> User | None:
+    """The logged-in user, or None for guests. A token that is present but invalid still gives 401."""
+    return get_current_user(token, db) if token else None
+
+
+OptionalUser = Annotated[User | None, Depends(get_optional_user)]
 
 
 def require_role(role: UserRole):
@@ -85,3 +94,4 @@ class RateLimiter:
 
 
 auth_rate_limit = RateLimiter(settings.auth_rate_limit_per_minute, 60)
+chat_rate_limit = RateLimiter(settings.chat_rate_limit_per_minute, 60)

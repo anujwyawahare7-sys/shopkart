@@ -35,6 +35,19 @@ No real money moves – every method goes through a sandbox "gateway" that valid
 
 Refunds for UPI / card / net-banking orders are sent back to the original payment method (simulated).
 
+### Kira – shopping assistant (chat + voice)
+A chat widget (bottom-right on every page, hidden for admins) that answers from live store data: product search with
+price/category/sort ("phones under 20k"), order tracking, cancellations/returns, cart, wallet, wishlist, offers, store
+policies, and sales/low-stock summaries for sellers. It only reads data the current user may see; actions (add to cart,
+open an order, …) go through the normal pages/APIs.
+- **Works offline by default** (rule-based, no API key).
+- **Optional Google Gemini**: set `GEMINI_API_KEY` in `backend/.env` (free key at https://aistudio.google.com/apikey) and
+  restart the backend. Free-form, Hindi/Hinglish and follow-up questions are then answered by Gemini using read-only store
+  tools; product/order cards still come from the database. If Gemini fails or hits its quota, the rule-based answer is used.
+  Note: those messages (and any order/cart data looked up) are sent to Google.
+- **Voice**: mic button to speak (Chrome / Edge / Safari; needs `localhost` or HTTPS) and a speaker toggle / "Listen" link to
+  have replies read aloud (all modern browsers).
+
 **Sandbox test values**
 
 | Input | Result |
@@ -255,6 +268,9 @@ To take your existing data along, stop the backend first (so SQLite writes every
 `backend\ecommerce.db` and `backend\uploads\`. To start with fresh demo data, leave them out.
 Ports 8000 and 5173 must be free.
 
+Optional: to enable the Gemini-powered assistant, create `backend\.env` with `GEMINI_API_KEY=your-key` before starting
+(the `.env` file is git-ignored – never commit it).
+
 ## Local development (manual)
 
 ### Backend
@@ -340,4 +356,5 @@ The backend refuses to start with `ENVIRONMENT=production` unless a strong `SECR
 | PATCH/POST | `/api/admin/users/{id}`, `/api/admin/users/{id}/wallet`, `/api/admin/products/{id}`, `/api/admin/orders/{id}/cancel`, `/api/admin/broadcast` | admin |
 | GET/POST/PATCH | `/api/admin/coupons[/{id}]` | admin |
 | GET | `/api/notifications`, `/api/notifications/unread-count`; POST `…/{id}/read`, `…/read-all` | any |
+| GET | `/api/chat/welcome`; POST `/api/chat` (`{message, history?}`, rate limited) | public (personalised when logged in) |
 | GET | `/api/health` | public |

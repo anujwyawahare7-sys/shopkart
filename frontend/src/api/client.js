@@ -194,4 +194,8 @@ export const api = {
   unreadCount: () => request('/notifications/unread-count'),
   markRead: (id) => request(`/notifications/${id}/read`, { method: 'POST' }),
   markAllRead: () => request('/notifications/read-all', { method: 'POST' }),
+
+  // shopping assistant
+  chatWelcome: () => request('/chat/welcome'),
+  chat: (message, history = []) => request('/chat', { method: 'POST', body: { message, history } }),
 }
